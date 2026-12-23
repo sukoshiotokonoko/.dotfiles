@@ -6,19 +6,20 @@ vim.g.mapleader = " "
 kmap("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Fuzzy-Find Files" })
 kmap("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Search in Files" })
 kmap("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Telescope Buffers" })
+kmap("n", "<leader>fp", "<cmd>NeovimProjectDiscover<CR>", { desc = "Telescope Projects" })
 
 -- Oil Keybinds
-kmap("n", "<leader>o", ":Oil<CR>", { desc = "Open Oil File Explorer" }) 
+kmap("n", "<leader>o", ":Oil<CR>", { desc = "Open Oil File Explorer" })
 
 --BufDel Keybinds
 kmap("n", "<leader>bd", ":BufDel<CR>", { desc = "Delete Current Buffer" })
 
 -- DAP-UI Keybinds
 kmap("n", "<leader>dt", function()
-    require("dapui").toggle("tray")
+	require("dapui").toggle("tray")
 end, { desc = "Toggle Dap-Ui Tray" })
 kmap("n", "<leader>ds", function()
-    require("dapui").toggle("sidebar")
+	require("dapui").toggle("sidebar")
 end, { desc = "Toggle Dap-Ui Sidebar" })
 
 -- Neovim Keybinds
@@ -44,28 +45,30 @@ kmap("n", "<A-l>", "<C-w>L")
 kmap("n", "<C-/>", ":%s//g<Left><Left>", {})
 kmap("n", "<A-/>", ":%s/<C-r><C-w>//g<Left><Left>", {})
 
-kmap("n", "<leader>ee", ":lua vim.diagnostic.open_float()<CR>", { desc = "Expand Errors" })
+kmap("n", "<leader>ee", ":lua vim.diagnostic.open_float()<CR>", { desc = "Expand Errors", silent = true })
+
+kmap("i", "<S-Space>", "_", { silent = true })
 
 -- Directory-Specific Keybinds
 vim.api.nvim_create_autocmd("BufRead", {
-    pattern = "*/Projects/MinecraftJavaMods/*",
-    callback = function()
-        kmap("n", "<leader>ec", "<cmd>!./gradlew runClient<CR>", { desc = "Runs Minecraft Client" })
-    end,
+	pattern = "*/Projects/MinecraftJavaMods/*",
+	callback = function()
+		kmap("n", "<leader>ec", "<cmd>!./gradlew runClient<CR>", { desc = "Runs Minecraft Client" })
+	end,
 })
 
 vim.api.nvim_create_autocmd("BufRead", {
-    pattern = "*/Projects/Games/love/*",
-    callback = function()
-        kmap("n", "<leader>el", ":w | !love %:h<CR>", { desc = "Execute Love Code" })
-    end,
+	pattern = "*/Projects/Games/love/*",
+	callback = function()
+		kmap("n", "<leader>el", ":w | !love %:h<CR>", { desc = "Execute Love Code" })
+	end,
 })
 
 --[[
 vim.api.nvim_create_autocmd("BufRead", {
     pattern = "*/Projects/*",
     callback = function()
-       vim.cmd("!cd $(pwd | grep -Eo "^/[^/]*(/)[^/]*(/)[^/]*(/)[^/]*(/)")") 
+       vim.cmd("!cd $(pwd | grep -Eo "^/[^/]*(/)[^/]*(/)[^/]*(/)[^/]*(/)")")
     end,
 })
 --]]
@@ -80,9 +83,9 @@ end, { desc = "Accepts currently-selected item." })
 
 -- OpenSCAD.nvim Keybinds
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "openscad",
-    callback = function()
-        kmap("n", "<leader>cs", "<cmd> lua require'openscad'.toggle()<cr>", { desc = "Launch OpenSCAD Cheatsheet" })
-        kmap("n", "<leader>of", "<cmd> lua require'openscad'.exec_openscad()<cr>", { desc = "Launch OpenSCAD Preview" })
-    end,
+	pattern = "openscad",
+	callback = function()
+		kmap("n", "<leader>cs", "<cmd> lua require'openscad'.toggle()<cr>", { desc = "Launch OpenSCAD Cheatsheet" })
+		kmap("n", "<leader>of", "<cmd> lua require'openscad'.exec_openscad()<cr>", { desc = "Launch OpenSCAD Preview" })
+	end,
 })
